@@ -1,3 +1,483 @@
+/* =========================================
+1. VARIÁVEIS DO SISTEMA (PALETA ENTERPRISE)
+========================================= */
+:root {
+    /* Cores Primárias (Azul Corporativo Refinado) */
+    --primaria: #1e3a8a;         /* Azul Marinho Profundo */
+    --primaria-hover: #1d4ed8;   /* Azul Royal vibrante para interações */
+    --primaria-claro: #eff6ff;   /* Fundo sutil para destaques/hovers */
+    --primaria-borda: #bfdbfe;
+
+    /* Destaque / Ação Secundária (Âmbar Sofisticado em vez de Laranja forte) */
+    --destaque: #d97706;
+    --destaque-hover: #b45309;
+
+    /* Neutros (Escala Slate - Cinza Azulado Moderno) */
+    --branco: #ffffff;
+    --fundo-pagina: #f8fafc;     /* Cinza muito claro, quase branco */
+    --texto-principal: #0f172a;  /* Quase preto, excelente contraste */
+    --texto-secundario: #475569; /* Cinza médio para subtítulos */
+    --texto-suave: #64748b;      /* Cinza para rodapés e metadados */
+    --borda: #e2e8f0;            /* Linhas divisórias sutis */
+
+    /* Estados Semânticos */
+    --sucesso: #059669;
+    --sucesso-fundo: #ecfdf5;
+    --sucesso-borda: #a7f3d0;
+
+    --erro: #dc2626;
+    --erro-fundo: #fef2f2;
+    --erro-borda: #fecaca;
+
+    --alerta: #d97706;
+    --alerta-fundo: #fffbeb;
+
+    /* Sombras e Bordas */
+    --sombra-suave: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.05);
+    --sombra-card: 0 4px 6px -1px rgba(15, 23, 42, 0.05), 0 2px 4px -2px rgba(15, 23, 42, 0.05);
+    --raio-borda: 10px;
+    --raio-botao: 6px;
+
+    --transicao: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* =========================================
+2. CONFIGURAÇÕES GERAIS
+========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
 body {
-    background-color: red;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background-color: var(--fundo-pagina);
+    color: var(--texto-principal);
+    line-height: 1.5;
+    font-size: 15px;
+}
+
+/* =========================================
+3. ANIMAÇÕES
+========================================= */
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes deslizar {
+    from {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* =========================================
+4. MENU SUPERIOR (NAVBAR)
+========================================= */
+nav {
+    background-color: var(--texto-principal); /* Slate 900 - Elegante e sóbrio */
+    padding: 14px 5%;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: var(--sombra-suave);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+nav a {
+    color: #cbd5e1;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 14px;
+    padding: 6px 10px;
+    border-radius: var(--raio-botao);
+    transition: var(--transicao);
+}
+
+nav a:hover {
+    color: var(--branco);
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+nav form {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+nav span {
+    color: #e2e8f0;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* =========================================
+5. BOTÕES E CONTROLES
+========================================= */
+button {
+    border: 1px solid transparent;
+    padding: 9px 16px;
+    border-radius: var(--raio-botao);
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    font-family: inherit;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: var(--transicao);
+}
+
+button:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--sombra-suave);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* Botão Primário Padrão */
+button[type="submit"],
+button.primario {
+    background-color: var(--primaria);
+    color: var(--branco);
+}
+
+button[type="submit"]:hover,
+button.primario:hover {
+    background-color: var(--primaria-hover);
+}
+
+/* Botão Sair / Ação na Navbar */
+nav button {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: var(--branco);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 7px 14px;
+    font-size: 13px;
+}
+
+nav button:hover {
+    background-color: var(--erro);
+    border-color: var(--erro);
+}
+
+/* Botão de Perigo / Excluir */
+button.perigo {
+    background-color: var(--branco);
+    color: var(--erro);
+    border: 1px solid var(--erro-borda);
+}
+
+button.perigo:hover {
+    background-color: var(--erro);
+    color: var(--branco);
+    border-color: var(--erro);
+}
+
+/* =========================================
+6. CONTEÚDO PRINCIPAL (CONTAINER)
+========================================= */
+main {
+    max-width: 1200px;
+    margin: 32px auto;
+    padding: 32px;
+    background-color: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-borda);
+    box-shadow: var(--sombra-card);
+    min-height: 480px;
+    animation: aparecer 0.4s ease-out;
+}
+
+h1 {
+    color: var(--texto-principal);
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--borda);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+h1::before {
+    content: "";
+    display: inline-block;
+    width: 4px;
+    height: 24px;
+    background-color: var(--primaria);
+    border-radius: 4px;
+}
+
+h2 {
+    color: var(--texto-secundario);
+    margin: 24px 0 16px 0;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+/* =========================================
+7. AVISOS DO SISTEMA (ALERTS)
+========================================= */
+.aviso {
+    padding: 14px 16px;
+    border-radius: 8px;
+    margin-bottom: 24px;
+    font-size: 14px;
+    font-weight: 500;
+    background-color: var(--primaria-claro);
+    color: var(--primaria);
+    border: 1px solid var(--primaria-borda);
+    border-left: 4px solid var(--primaria);
+    animation: deslizar 0.3s ease-out;
+}
+
+.aviso.erro {
+    background-color: var(--erro-fundo);
+    color: #991b1b;
+    border-color: var(--erro-borda);
+    border-left-color: var(--erro);
+}
+
+.aviso.sucesso {
+    background-color: var(--sucesso-fundo);
+    color: #065f46;
+    border-color: var(--sucesso-borda);
+    border-left-color: var(--sucesso);
+}
+
+/* =========================================
+8. TABELAS (ESTILO DASHBOARD MODERNO)
+========================================= */
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-top: 20px;
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    overflow: hidden;
+    font-variant-numeric: tabular-nums; /* Alinha números perfeitamente */
+}
+
+th {
+    background-color: var(--fundo-pagina);
+    color: var(--texto-secundario);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 14px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--borda);
+}
+
+td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--borda);
+    color: var(--texto-principal);
+    font-size: 14px;
+    vertical-align: middle;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+tbody tr {
+    background-color: var(--branco);
+    transition: background-color 0.15s ease;
+}
+
+tbody tr:hover {
+    background-color: var(--fundo-pagina);
+}
+
+/* =========================================
+9. INDICADOR DE ESTOQUE BAIXO
+========================================= */
+tr.baixo {
+    background-color: var(--erro-fundo);
+}
+
+tr.baixo:hover {
+    background-color: #fee2e2;
+}
+
+tr.baixo td:nth-child(3) {
+    color: var(--erro);
+    font-weight: 700;
+}
+
+/* =========================================
+10. AÇÕES DA TABELA
+========================================= */
+.acoes {
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.acoes a {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: var(--raio-botao);
+    background-color: var(--primaria-claro);
+    color: var(--primaria);
+    border: 1px solid var(--primaria-borda);
+    transition: var(--transicao);
+}
+
+.acoes a:hover {
+    background-color: var(--primaria);
+    color: var(--branco);
+    border-color: var(--primaria);
+}
+
+/* Primeiro botão (ex: Editar) com destaque sutil */
+.acoes a:first-child {
+    background-color: var(--fundo-pagina);
+    color: var(--texto-principal);
+    border-color: var(--borda);
+}
+
+.acoes a:first-child:hover {
+    background-color: var(--texto-principal);
+    color: var(--branco);
+    border-color: var(--texto-principal);
+}
+
+.acoes form {
+    display: inline-flex;
+    margin: 0;
+}
+
+.acoes button {
+    padding: 6px 12px;
+    font-size: 13px;
+}
+
+/* =========================================
+11. LINKS GERAIS
+========================================= */
+main > a,
+p a {
+    color: var(--primaria);
+    font-weight: 500;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: var(--transicao);
+}
+
+main > a:hover,
+p a:hover {
+    color: var(--primaria-hover);
+    border-bottom-color: var(--primaria-hover);
+}
+
+/* =========================================
+12. RODAPÉ
+========================================= */
+footer {
+    text-align: center;
+    padding: 24px;
+    color: var(--texto-suave);
+    font-size: 13px;
+}
+
+/* =========================================
+13. ACESSIBILIDADE E FOCO
+========================================= */
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--primaria-hover);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* =========================================
+14. RESPONSIVIDADE
+========================================= */
+@media (max-width: 800px) {
+    nav {
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 14px 20px;
+    }
+
+    nav form {
+        margin-left: 0;
+        width: 100%;
+        justify-content: space-between;
+        padding-top: 10px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    main {
+        margin: 16px;
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 20px;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 480px) {
+    main {
+        margin: 10px;
+        padding: 16px;
+        border-radius: 8px;
+    }
+
+    .acoes {
+        gap: 6px;
+    }
 }
